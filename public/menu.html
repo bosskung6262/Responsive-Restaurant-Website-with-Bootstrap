@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destiny Menu - เมนูอาหาร</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800&display=swap");
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: "Kanit", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f5f7fa;
+    }
+    .navbar-custom {
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+      border-radius: 0 0 10px 10px;
+    }
+    .navbar-custom .navbar-brand {
+      color: #1a1a1a;
+      font-weight: 600;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+    }
+    .navbar-custom .nav-link {
+      color: #333333;
+      margin: 0 20px;
+      font-weight: 400;
+      font-size: 1.1rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .navbar-custom .nav-link:hover {
+      color: #0052cc;
+      transform: translateY(-2px);
+    }
+    .header-suggest {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    .search-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-menu #search-box {
+      height: 45px;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      width: 60vw;
+      font-size: 1rem;
+      margin-right: 20px;
+    }
+    .search-menu #search-box:focus {
+      border: 2px solid #0855a3;
+      outline: none;
+    }
+    .btn-search {
+      padding: 8px 15px;
+      border: none;
+      background-color: #0855a3;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-search:hover {
+      background-color: #003161;
+    }
+    .filter-section {
+      background: white;
+      padding: 20px;
+      margin: 2rem 0;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .filter-title {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .category-btn {
+      padding: 8px 16px;
+      border: 2px solid #0855a3;
+      background: white;
+      color: #0855a3;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .category-btn:hover,
+    .category-btn.active {
+      background: #0855a3;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .sort-select,
+    .price-range {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .sort-select:focus,
+    .price-range:focus {
+      border-color: #0855a3;
+      outline: none;
+    }
+    .menu-item {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      z-index: 10;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge-asian {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    }
+    .badge-european {
+      background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    }
+    .badge-beverage {
+      background: linear-gradient(135deg, #45b7d1, #96c93d);
+    }
+    .badge-desserts {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+    .badge-healthy {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+    .badge-seafood {
+      background: linear-gradient(135deg, #fa709a, #fee140);
+    }
+    .badge-breakfast {
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+    }
+
+    @media (min-width: 992px) {
+      .menu-item {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        min-height: 200px;
+      }
+      .menu-item-image {
+        width: 200px;
+        min-width: 200px;
+        height: auto;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .menu-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .menu-item-image .icon-fallback {
+        position: relative;
+        z-index: 2;
+      }
+      .menu-item-content {
+        flex: 1;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .menu-item-image {
+        height: 200px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .menu-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .menu-item-image .icon-fallback {
+        position: relative;
+        z-index: 2;
+      }
+      .menu-item-content {
+        padding: 25px;
+      }
+    }
+
+    .menu-item-title {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+    .menu-item-description {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .menu-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .menu-item-price {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #0855a3;
+    }
+    .menu-item-category {
+      background: #e8f4f8;
+      color: #0855a3;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .popularity-stars {
+      color: #ffc107;
+      margin-left: 10px;
+    }
+    .footer {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+    }
+    .footer a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer a:hover {
+      color: #00aaff;
+    }
+    .footer .social-icons a {
+      font-size: 1.2rem;
+      margin: 0 8px;
+      transition: transform 0.3s ease;
+    }
+    .footer .social-icons a:hover {
+      transform: translateY(-3px);
+    }
+    .footer h5 {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .footer p,
+    .footer li {
+      font-weight: 300;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+  </style>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center"
+          href="Bootstrap+Responsive.html"
+        >
+          Destiny Restaurant
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#about">เกี่ยวกับเรา</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#promotion">โปรโมชั่น</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">รายการอาหาร</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#branch">สาขา</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">ติดต่อเรา</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                โปรไฟล์
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="authentication.html">ออกจากระบบ</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <h1 class="header-suggest">Destiny Menu</h1>
+
+    <div class="search-menu">
+      <input type="search" id="search-box" placeholder="ค้นหาเมนูอาหาร..." />
+      <button class="btn-search"><i class="fas fa-search"></i> Search</button>
+    </div>
+
+    <div class="container">
+      <div class="filter-section mx-2 mx-sm-0 p-3 p-md-4">
+        <div class="filter-title text-center text-sm-start">
+          <i class="fas fa-filter"></i> ตัวกรองและเรียงลำดับ
+        </div>
+
+        <div class="row">
+          <div class="col-12 col-md-6 mb-3 mb-md-0">
+            <div class="filter-group">
+              <label>เรียงตาม:</label>
+              <select class="sort-select form-control w-100">
+                <option value="popularity">ความนิยม</option>
+                <option value="price-high">ราคา: มากไปน้อย</option>
+                <option value="price-low">ราคา: น้อยไปมาก</option>
+                <option value="name">ชื่อ A-Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="filter-group">
+              <label>ช่วงราคา:</label>
+              <select class="price-range form-control w-100">
+                <option value="all">ทุกช่วงราคา</option>
+                <option value="0-200">0 - 200 บาท</option>
+                <option value="201-500">201 - 500 บาท</option>
+                <option value="501-1000">501 - 1,000 บาท</option>
+                <option value="1001+">1,001+ บาท</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>ประเภทอาหาร:</label>
+          <div
+            class="category-buttons justify-content-center justify-content-sm-start"
+          >
+            <button class="category-btn active mb-2">ทั้งหมด</button>
+            <button class="category-btn mb-2">อาหารเอเชีย</button>
+            <button class="category-btn mb-2">อาหารยุโรป</button>
+            <button class="category-btn mb-2">Beverage</button>
+            <button class="category-btn mb-2">Desserts</button>
+            <button class="category-btn mb-2">Vegetarian & Healthy</button>
+            <button class="category-btn mb-2">Seafood</button>
+            <button class="category-btn mb-2">Breakfast & Brunch</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 g-lg-4">
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-asian">Asian Cuisine</span>
+            <div class="menu-item-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4b4bdSZALFuh20KeN6PSWlZYMbk8rG6DdpA&s"
+                alt="ต้มยำกุ้ง"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍲</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ต้มยำกุ้ง</div>
+                <div class="menu-item-description">
+                  ต้มยำรสจัดจ้าน กุ้งสดใหม่ เปรียวซ่า หอมสมุนไพรไทย
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">280฿</div>
+                <div>
+                  <span class="menu-item-category">Asian Cuisine</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-european">European Cuisine</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.hungryhub.com/uploads/review/cover/197912/%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7_Beef_Express_Muangthong_Nonthaburi_Close_To_Heaven_Blog__11_.jpg"
+                alt="สเต็กเนื้อออสเตรเลีย"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🥩</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">สเต็กเนื้อออสเตรเลีย</div>
+                <div class="menu-item-description">
+                  เนื้อออสเตรเลียชั้นดี ย่างสุกพอดี เสิร์ฟพร้อมซอสเกลือดำ
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">890฿</div>
+                <div>
+                  <span class="menu-item-category">European Cuisine</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-beverage">Beverage</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop"
+                alt="กาแฟลาเต้เย็น"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">☕</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">กาแฟลาเต้เย็น</div>
+                <div class="menu-item-description">
+                  เอสเปรสโซ่แท้ผสมนมสด โฟมนมนุ่มละเอียด รสชาติกลมกล่อม
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">120฿</div>
+                <div>
+                  <span class="menu-item-category">Beverage</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-desserts">Desserts</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop"
+                alt="ทิรามิสุ"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍰</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ทิรามิสุ</div>
+                <div class="menu-item-description">
+                  ขนมหวานอิตาเลี่ยนต้นตำรับ นุ่มละมุน หอมกาแฟ
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">180฿</div>
+                <div>
+                  <span class="menu-item-category">Desserts</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-healthy"
+              >Vegetarian & Healthy</span
+            >
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop"
+                alt="สลัดควินัว"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🥗</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">สลัดควินัว</div>
+                <div class="menu-item-description">
+                  ควินัวออร์แกนิค ผักสดใหม่ น้ำสลัดโฮมเมด สุขภาพดี
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">220฿</div>
+                <div>
+                  <span class="menu-item-category">Vegetarian & Healthy</span>
+                  <span class="popularity-stars">⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-seafood">Seafood</span>
+            <div class="menu-item-image">
+              <img
+                src="https://food.mthai.com/app/uploads/2017/01/iStock-611778670.jpg"
+                alt="ปูผัดผงกะหรี่"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🦀</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ปูผัดผงกะหรี่</div>
+                <div class="menu-item-description">
+                  ปูทะเลสดใหม่ ผัดผงกะหรี่หอมเครื่องเทศ เผ็ดร้อนถูกปาก
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">450฿</div>
+                <div>
+                  <span class="menu-item-category">Seafood</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-breakfast"
+              >Breakfast & Brunch</span
+            >
+            <div class="menu-item-image">
+              <img
+                src="https://images.prospre.io/RR123.jpg"
+                alt="แพนเค้กบลูเบอร์รี่"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🥞</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">แพนเค้กบลูเบอร์รี่</div>
+                <div class="menu-item-description">
+                  แพนเค้กนุ่มฟู เบอร์รี่สดใหม่ น้ำเมเปิลแท้
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">160฿</div>
+                <div>
+                  <span class="menu-item-category">Breakfast & Brunch</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-asian">Asian Cuisine</span>
+            <div class="menu-item-image">
+              <img
+                src="https://recipe-admin.ajinomoto.co.th/upload/media/article/4/1032/7312df15-227f-424a-94d9-98300d897be6.webp"
+                alt="ผัดไทยกุ้งสด"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍜</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ผัดไทยกุ้งสด</div>
+                <div class="menu-item-description">
+                  ผัดไทยต้นตำรับ กุ้งสดใหม่ รสชาติหวานมันเปรียว
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">180฿</div>
+                <div>
+                  <span class="menu-item-category">Asian Cuisine</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-european">European Cuisine</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop"
+                alt="พิซซ่ามาร์เกอริต้า"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍕</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">พิซซ่ามาร์เกอริต้า</div>
+                <div class="menu-item-description">
+                  พิซซ่าอิตาเลี่ยนแท้ ชีสมอสซาเรลลา โหระพาสด
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">320฿</div>
+                <div>
+                  <span class="menu-item-category">European Cuisine</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-beverage">Beverage</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&h=300&fit=crop"
+                alt="ชาเขียวมัทฉะ"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍵</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ชาเขียวมัทฉะ</div>
+                <div class="menu-item-description">
+                  มัทฉะเกรดพรีเมี่ยมจากญี่ปุ่น หอมกลิ่นชาเขียว
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">90฿</div>
+                <div>
+                  <span class="menu-item-category">Beverage</span>
+                  <span class="popularity-stars">⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-desserts">Desserts</span>
+            <div class="menu-item-image">
+              <img
+                src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&h=300&fit=crop"
+                alt="ไอศกรีมวานิลลา"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🍨</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">ไอศกรีมวานิลลา</div>
+                <div class="menu-item-description">
+                  ไอศกรีมวานิลลาแท้ นุ่มละมุน เข้มข้น
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">80฿</div>
+                <div>
+                  <span class="menu-item-category">Desserts</span>
+                  <span class="popularity-stars">⭐⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4">
+          <div class="menu-item h-100">
+            <span class="category-badge badge-healthy"
+              >Vegetarian & Healthy</span
+            >
+            <div class="menu-item-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyDMFwUNaGjnJA8VBUK5qVUksc-deIcfXLmA&s"
+                alt="สมูทตี้ผักรวม"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="icon-fallback" style="display: none">🥤</div>
+            </div>
+            <div class="menu-item-content">
+              <div>
+                <div class="menu-item-title">สมูทตี้ผักรวม</div>
+                <div class="menu-item-description">
+                  ผักใบเขียว ผลไม้รวม เพื่อสุขภาพ อุดมไปด้วยวิตามิน
+                </div>
+              </div>
+              <div class="menu-item-footer">
+                <div class="menu-item-price">150฿</div>
+                <div>
+                  <span class="menu-item-category">Vegetarian & Healthy</span>
+                  <span class="popularity-stars">⭐⭐⭐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-4 mb-3 text-center text-md-start">
+            <h5>Destiny Restaurant</h5>
+            <p>รสชาติแห่งโชคชะตา</p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-line"></i></a>
+            </div>
+          </div>
+          <div class="col-12 col-md-4 mb-3 text-center text-md-start">
+            <h5>ลิงก์ด่วน</h5>
+            <ul class="list-unstyled">
+              <li><a href="#about">เกี่ยวกับเรา</a></li>
+              <li><a href="#promotion">โปรโมชั่น</a></li>
+              <li><a href="#menu">รายการอาหาร</a></li>
+              <li><a href="#branch">สาขา</a></li>
+              <li><a href="#contact">ติดต่อเรา</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4 mb-3 text-center text-md-start">
+            <h5>ติดต่อเรา</h5>
+            <p>
+              <i class="fas fa-map-marker-alt me-2"></i>10400 เขตดินแดง
+              แขวงดินแดง Destiny Restaurant กรุงเทพฯ
+            </p>
+            <p><i class="fas fa-phone-alt me-2"></i>099-999-999</p>
+            <p>
+              <i class="fas fa-envelope me-2"></i>contact@destinyrestaurant.com
+            </p>
+          </div>
+        </div>
+        <div class="text-center mt-2">
+          <p>&copy; 2025 Destiny Restaurant</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

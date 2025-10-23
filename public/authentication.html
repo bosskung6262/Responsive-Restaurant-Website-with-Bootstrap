@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destiny | Authentication</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      :root {
+        --primary-color: #4f46e5;
+        --text-dark: #1f2a44;
+        --text-light: #6b7280;
+        --bg-light: #f9fafb;
+        --border-color: #e5e7eb;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: var(--bg-light);
+        padding: 1rem;
+      }
+      .auth-card {
+        background-color: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.08);
+        max-width: 400px;
+        width: 100%;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .auth-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12),
+          0 6px 12px rgba(0, 0, 0, 0.1);
+      }
+      .card-header {
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: none;
+      }
+      .card-header h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin: 0;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+      .card-footer {
+        padding: 1.25rem;
+        background-color: var(--bg-light);
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.9rem;
+      }
+      .form-floating .form-control {
+        border-radius: 0.5rem;
+        border: none;
+        background-color: #f9fafb;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        padding: 0.75rem;
+        height: 48px;
+        transition: all 0.2s ease;
+      }
+      .form-floating label {
+        color: var(--text-light);
+        padding: 0.75rem;
+      }
+      .form-floating .form-control:focus {
+        background-color: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+      }
+      .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2);
+      }
+      textarea.form-control {
+        height: 80px;
+      }
+      .btn-primary {
+        background: var(--primary-color);
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.85rem;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+      }
+      .btn-primary:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      }
+      .btn-secondary {
+        background: var(--text-light);
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.85rem;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(107, 114, 128, 0.2);
+      }
+      .btn-secondary:hover {
+        background: #4b5563;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+      }
+      .progress-wrapper {
+        padding: 1rem 1.5rem;
+        background-color: var(--bg-light);
+        border-top: 1px solid var(--border-color);
+      }
+      .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-light);
+        margin-bottom: 0.5rem;
+      }
+      .progress-step-label.active {
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+      .progress {
+        height: 6px;
+        border-radius: 3px;
+        background-color: var(--border-color);
+      }
+      .progress-bar {
+        background: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+      .toggle-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+      .toggle-link:hover {
+        color: #4338ca;
+        text-decoration: underline;
+      }
+      .auth-panel {
+        display: none;
+        animation: fadeIn 0.3s ease-out;
+      }
+      .auth-panel.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .auth-panel .card-body {
+        padding: 2rem 1.5rem;
+      }
+      .auth-panel .form-floating {
+        margin-bottom: 1.25rem;
+      }
+      #login-panel .btn-primary {
+        margin-top: 1rem;
+        font-size: 1rem;
+      }
+      #login-panel .forgot-password {
+        display: block;
+        text-align: left;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 576px) {
+        .auth-card {
+          margin: 0;
+          border-radius: 0.75rem;
+        }
+        .auth-panel .card-body,
+        .progress-wrapper {
+          padding: 1rem;
+        }
+        .card-header h3 {
+          font-size: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-card">
+      <div id="register-step-1" class="auth-panel active">
+        <div class="card-header">
+          <h3>สร้างบัญชีผู้ใช้</h3>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-steps">
+            <span class="progress-step-label active">ขั้นตอนที่ 1</span>
+            <span class="progress-step-label">ขั้นตอนที่ 2</span>
+          </div>
+          <div class="progress">
+            <div
+              class="progress-bar"
+              role="progressbar"
+              style="width: 50%"
+            ></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="formStep1" class="needs-validation" novalidate>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regEmail"
+                type="email"
+                placeholder="อีเมล"
+                required
+              />
+              <label for="regEmail">อีเมล</label>
+              <div class="invalid-feedback">กรุณากรอกอีเมลให้ถูกต้อง</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regPassword"
+                type="password"
+                placeholder="รหัสผ่าน"
+                required
+                minlength="8"
+              />
+              <label for="regPassword">รหัสผ่าน</label>
+              <div class="invalid-feedback">รหัสผ่านต้องมีอย่างน้อย 8 ตัว</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regConfirmPassword"
+                type="password"
+                placeholder="ยืนยันรหัสผ่าน"
+                required
+              />
+              <label for="regConfirmPassword">ยืนยันรหัสผ่าน</label>
+              <div class="invalid-feedback" id="passwordMatchError">
+                รหัสผ่านไม่ตรงกัน
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">ถัดไป</button>
+          </form>
+        </div>
+        <div class="card-footer">
+          <span>มีบัญชีอยู่แล้ว? </span>
+          <a href="#" class="toggle-link" data-target="login">เข้าสู่ระบบ</a>
+        </div>
+      </div>
+
+      <div id="register-step-2" class="auth-panel">
+        <div class="card-header">
+          <h3>ข้อมูลส่วนตัว</h3>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-steps">
+            <span class="progress-step-label active">ขั้นตอนที่ 1</span>
+            <span class="progress-step-label active">ขั้นตอนที่ 2</span>
+          </div>
+          <div class="progress">
+            <div
+              class="progress-bar"
+              role="progressbar"
+              style="width: 100%"
+            ></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="formStep2" class="needs-validation" novalidate>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regFullname"
+                type="text"
+                placeholder="ชื่อ-นามสกุล"
+                required
+              />
+              <label for="regFullname">ชื่อ-นามสกุล</label>
+              <div class="invalid-feedback">กรุณากรอกชื่อ-นามสกุล</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regDob"
+                type="date"
+                placeholder="วันเกิด"
+                required
+              />
+              <label for="regDob">วันเกิด</label>
+              <div class="invalid-feedback">กรุณาเลือกวันเกิด</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="regPhone"
+                type="tel"
+                placeholder="เบอร์โทรศัพท์"
+                required
+              />
+              <label for="regPhone">เบอร์โทรศัพท์</label>
+              <div class="invalid-feedback">กรุณากรอกเบอร์โทรศัพท์</div>
+            </div>
+            <div class="form-floating mb-3">
+              <textarea
+                class="form-control"
+                id="regAddress"
+                placeholder="ที่อยู่"
+                required
+              ></textarea>
+              <label for="regAddress">ที่อยู่</label>
+              <div class="invalid-feedback">กรุณากรอกที่อยู่</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-secondary" type="button" id="btnPrev">
+                ย้อนกลับ
+              </button>
+              <button class="btn btn-primary" type="submit">สมัครสมาชิก</button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer">
+          <span>มีบัญชีอยู่แล้ว? </span>
+          <a href="#" class="toggle-link" data-target="login">เข้าสู่ระบบ</a>
+        </div>
+      </div>
+
+      <div id="login-panel" class="auth-panel">
+        <div class="card-header">
+          <h3>เข้าสู่ระบบ</h3>
+        </div>
+        <div class="card-body">
+          <form id="loginForm" class="needs-validation" novalidate>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="loginEmail"
+                type="email"
+                placeholder="อีเมล"
+                required
+              />
+              <label for="loginEmail">อีเมล</label>
+              <div class="invalid-feedback">กรุณากรอกอีเมล</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                class="form-control"
+                id="loginPassword"
+                type="password"
+                placeholder="รหัสผ่าน"
+                required
+              />
+              <label for="loginPassword">รหัสผ่าน</label>
+              <div class="invalid-feedback">กรุณากรอกรหัสผ่าน</div>
+            </div>
+            <a class="toggle-link forgot-password" href="/forgotpass.html"
+              >ลืมรหัสผ่าน?</a
+            >
+            <button class="btn btn-primary" type="submit">เข้าสู่ระบบ</button>
+          </form>
+        </div>
+        <div class="card-footer">
+          <span>ยังไม่มีบัญชี? </span>
+          <a href="#" class="toggle-link" data-target="register">สมัครสมาชิก</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const API_URL = "/api";
+
+        const panels = {
+          login: document.getElementById("login-panel"),
+          step1: document.getElementById("register-step-1"),
+          step2: document.getElementById("register-step-2"),
+        };
+        const forms = {
+          formStep1: document.getElementById("formStep1"),
+          formStep2: document.getElementById("formStep2"),
+          loginForm: document.getElementById("loginForm"),
+        };
+
+        let registerData = {};
+
+        const validateForm = (form) => {
+          const inputs = form.querySelectorAll("[required]");
+          form.classList.add("was-validated");
+          return Array.from(inputs).every((input) => input.checkValidity());
+        };
+
+        forms.formStep1.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const password = document.getElementById("regPassword").value;
+          const confirmPassword = document.getElementById("regConfirmPassword");
+          confirmPassword.setCustomValidity(
+            password === confirmPassword.value ? "" : "Password Mismatch"
+          );
+
+          if (validateForm(forms.formStep1)) {
+            registerData.email = document.getElementById("regEmail").value;
+            registerData.password = password;
+            switchPanel("step2");
+          }
+        });
+
+        document.getElementById("btnPrev").addEventListener("click", () => {
+          switchPanel("step1");
+        });
+
+        forms.formStep2.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (validateForm(forms.formStep2)) {
+            const finalData = {
+              ...registerData,
+              Fullname: document.getElementById("regFullname").value,
+              DOB: document.getElementById("regDob").value,
+              phone: document.getElementById("regPhone").value,
+              address: document.getElementById("regAddress").value,
+            };
+
+            try {
+              const response = await fetch(`${API_URL}/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(finalData),
+              });
+              const result = await response.json();
+              if (!response.ok) {
+                alert("Error: " + result.error);
+              } else {
+                alert(result.message);
+                switchPanel("login");
+              }
+            } catch (err) {
+              alert("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+            }
+          }
+        });
+
+        forms.loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (validateForm(forms.loginForm)) {
+            const loginData = {
+              email: document.getElementById("loginEmail").value,
+              password: document.getElementById("loginPassword").value,
+            };
+
+            try {
+              const response = await fetch(`${API_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(loginData),
+              });
+              const result = await response.json();
+              if (!response.ok) {
+                alert("Error: " + result.error);
+              } else {
+                alert(result.message);
+                window.location.href = "/index.html";
+              }
+            } catch (err) {
+              alert("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+            }
+          }
+        });
+-
+        document.querySelectorAll(".toggle-link").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            if (link.dataset.target) {
+              e.preventDefault();
+              const target = link.dataset.target;
+              switchPanel(target === "login" ? "login" : "step1");
+            }
+          });
+        });
+
+        const switchPanel = (target) => {
+          Object.values(panels).forEach((panel) =>
+            panel.classList.remove("active")
+          );
+          panels[target].classList.add("active");
+          Object.values(forms).forEach((form) =>
+            form.classList.remove("was-validated")
+          );
+        };
+      });
+    </script>
+  </body>
+</html>
